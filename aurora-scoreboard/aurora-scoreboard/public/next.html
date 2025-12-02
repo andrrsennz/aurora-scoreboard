@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora Table Page</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+    <!-- ─── TOOL SIDEBAR ─────────────────────────────────────────── -->
+  <div class="tool-sidebar">
+    <button class="icon-btn" id="exportBtn"    title="Save"><img src="/assets/save.png"/></button>
+    <button class="icon-btn" id="importBtn"    title="Load"><img src="/assets/load.png"/></button>
+
+    <input
+      type="file"
+      id="importFileInput"
+      accept=".json"
+      style="display:none"
+    />
+
+    <button class="icon-btn" onclick="confirmClear()"        title="Clear"><img src="/assets/trash.png"/></button>
+    <button class="icon-btn" id="pencilBtn" onclick="toggleAutofill()" title="Auto-fill"><img src="/assets/pencil.png"/></button>
+    <button class="icon-btn" id="cellDeleteBtn" onclick="deleteCell()" title="Erase"><img src="/assets/eraser.png"/></button>
+    <button class="icon-btn" id="timerFlagBtn" title="Flag Time"><img src="/assets/timer.png"/></button>
+    <button class="icon-btn" id="rankBtn"      title="Rank"><img src="/assets/rank.png"/></button>
+    <button class="icon-btn" id="finishBtn"    title="Finish"><img src="/assets/finish.png"/></button>
+    <button class="icon-btn" id="settingsBtn"    title="Settings"><img src="/assets/setting.png"/></button>
+  </div>
+
+  <!-- ─── MAIN WRAPPER (centers everything) ──────────────────── -->
+  <div class="aurora-wrapper">
+    
+    <!-- ─── HEADER BAR ───────────────────────────────────────── -->
+    <div class="aurora-header-bar">
+    <img src="/assets/rora.png" class="rora-logo" alt="Rora Mascot"/>
+      <div class="header-controls">
+        <div class="aurora-entries-control">
+          <span>Show</span>
+          <select id="entriesDropdown" onchange="changeEntries()">
+            <option value="5">5</option>
+            <option value="8">8</option>
+            <option value="10" selected>10</option>
+            <option value="12">12</option>
+          </select>
+          <span>entries</span>
+        </div>
+        <button id="aurora-timer-btn">Start Timer</button>
+
+      </div>
+    </div>
+
+    <!-- ─── TABLE ────────────────────────────────────────────── -->
+    <div class="aurora-table-container">
+      <table class="aurora-table" id="auroraTable">
+        <thead>
+          <tr id="headerRow"></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="aurora-pagination">
+        <button onclick="prevPage()">Previous</button>
+        <span id="pageNum"></span>
+        <button onclick="nextPage()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODALS (leave at bottom) ─────────────────────────── -->
+  <div id="modal" class="aurora-modal">
+    <div class="aurora-modal-content">
+      <p>Are you sure you want to clear all table values?</p>
+      <button onclick="clearTable()">Yes</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <div id="finishConfirmModal" class="aurora-modal">
+    <div class="aurora-modal-content">
+      <p>Announce winner?</p>
+      <button id="finishYes">Yes</button>
+      <button onclick="closeFinishConfirm()">Cancel</button>
+    </div>
+  </div>
+
+  <div id="podiumModal" class="aurora-modal">
+    <div class="aurora-modal-content" style="width:400px">
+      <h2>🏆 Top 3 Winners 🏆</h2>
+      <div id="podiumContainer" class="podium-container"></div>
+      <p id="congratsText"></p>
+      <button onclick="closePodium()">Close</button>
+    </div>
+  </div>
+
+  <div id="imageModal" class="aurora-image-modal">
+    <div class="aurora-image-modal-content">
+      <span class="close" onclick="closeImageModal()">&times;</span>
+      <div id="imageModalContent"></div>
+    </div>
+  </div>
+
+  <div id="foulProofModal" class="aurora-image-modal">
+    <div class="aurora-image-modal-content">
+      <span class="close" onclick="closeFoulProofModal()">&times;</span>
+      <div id="foulProofModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ─── SETTINGS & PERFORMANCE MODAL ─────────────────────────── -->
+  <div id="settingsModal" class="aurora-modal" style="display: none;">
+    <div class="aurora-modal-content" style="width:500px; padding:16px;">
+        <!-- Replace the span with a proper close-settings button: -->
+        <button
+          class="close-settings"
+          onclick="closeSettings()"
+          aria-label="Close Settings"
+          style="
+            position:absolute;
+            top:8px; right:8px;
+            cursor:pointer;
+            font-size:1.2em;
+            color:#fff;
+            background:none;
+            border:none;
+          "
+        >
+          ×
+        </button>
+      <h2>Settings &amp; Performance</h2>
+
+      <!-- ← add this: -->
+      <div id="bridgeStats" style="margin-bottom:12px; color:#fff;"></div>
+
+      <!-- Tab buttons -->
+      <!-- <div class="tab-buttons" style="margin:12px 0;"> -->
+        <!-- <button class="active" data-tab="overview">Overview</button> -->
+        <!-- <button data-tab="trial">Trial Details</button> -->
+      <!-- </div> -->
+
+      <!-- OVERVIEW TAB -->
+      <div id="overviewTab">
+        <div class="metric-picker">
+          <button data-metric="cpu"        class="active">CPU %</button>
+          <button data-metric="processing">Processing Time</button>
+          <button data-metric="memory">Memory</button>
+          <button data-metric="latency">Latency</button>
+          <button data-metric="proof">Proof Fetch</button>
+          <button data-metric="interval">Msg Interval</button>
+          <button data-metric="memDelta">Mem Δ</button>
+          <button data-metric="bandwidth">Bandwidth</button>
+        </div>
+
+        <!-- chart containers -->
+        <div id="metricCanvas_cpu"    class="chart-container">
+          <canvas id="cpuChart"></canvas>
+        </div>
+        <div id="metricCanvas_processing" class="chart-container" style="display:none">
+          <canvas id="processingChart"></canvas>
+        </div>
+        <!-- Memory Chart -->
+        <div id="metricCanvas_memory" class="chart-container" style="display:none">
+          <canvas id="memoryChart"></canvas>
+        </div>
+
+        <div id="metricCanvas_latency" class="chart-container" style="display:none">
+          <canvas id="latencyChart"></canvas>
+        </div>
+
+        <div id="metricCanvas_proof" class="chart-container" style="display:none">
+          <canvas id="proofChart"></canvas>
+        </div>
+
+        <div id="metricCanvas_interval" class="chart-container" style="display:none">
+          <canvas id="intervalChart"></canvas>
+        </div>
+
+        <div id="metricCanvas_memDelta" class="chart-container" style="display:none">
+          <canvas id="memoryDeltaChart"></canvas>
+        </div>
+        <div id="metricCanvas_bandwidth" class="chart-container" style="display:none">
+          <canvas id="bandwidthChart"></canvas>
+        </div>
+
+      </div>
+
+      <!-- TRIAL DETAILS TAB -->
+      <div id="trialTab" style="display:none;">
+        <div
+          id="perfList"
+          style="max-height:150px;
+                overflow:auto;
+                border:1px solid rgba(255,255,255,0.2);
+                padding:8px;
+                margin-bottom:12px;">
+        </div>
+
+        <div id="perfDetails"></div>
+
+        <canvas id="trialChart" height="160"></canvas>
+
+        <table
+          id="trialMetricsTable"
+          style="width:100%; margin:12px 0; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <button class="close-settings" style="margin-top:8px;">Close</button>
+
+    </div>
+  </div>
+
+
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js" defer></script>
+
+  
+
+
+</body>
+
+</html>

@@ -1,0 +1,742 @@
+:root {
+  --header-bg:   rgba(13,10,54,0.95);
+  --table-header:#4E6AE9;
+}
+
+/* BODY & BACKGROUND */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(160deg, #1c1a47, #27225f);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/assets/milky_way.png") center 50% / cover no-repeat;
+  z-index: -2;
+}
+
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(160deg,
+      rgba(20,12,50,0.85)  0%,
+      rgba(40,28,80,0.85) 60%,
+      rgba(60,50,120,0.85)100%);
+  z-index:-1;
+}
+
+
+.container {
+  display: flex;
+  gap: 50px;
+}
+
+.connection {
+  background-color: #2c2c50;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.status {
+  margin: 15px 0;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #4E6AE9;
+  color: white;
+}
+
+button, .icon-btn {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+.icon-btn:hover,
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+button:active {
+  transform: scale(1.05);
+}
+
+.icon-btn:active,
+button:active {
+  transform: scale(1.05);
+}
+
+.success {
+  color: #00ff88;
+}
+
+.fail {
+  color: #ff3366;
+}
+
+
+
+.aurora-table-container {
+  width: 100%;
+  overflow-x: auto;    /* only if needed */
+}
+
+/* BIGGER TABLE */
+.aurora-table {
+  width: 100%;
+  min-width: 1000px; /* ensure it never shrinks too far */
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 0.9rem;
+}
+
+.aurora-table th,
+.aurora-table td {
+  border: 2px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+/* 1) Allow wrapping everywhere */
+.aurora-table th,
+.aurora-table td {
+  white-space: normal;      /* let text wrap */
+  word-wrap: break-word;    /* break long words */
+}
+
+/* 2) Except on the Status column (3rd column) */
+.aurora-table th:nth-child(3),
+.aurora-table td:nth-child(3) {
+  white-space: nowrap;      /* keep the pill on one line */
+  width: auto;              /* let it size itself */
+}
+
+/* 3) Use auto table‐layout so columns can flex to fit content */
+.aurora-table {
+  table-layout: auto !important;
+}
+
+/* BRIGHT COLUMN HEADERS */
+.aurora-table th {
+  background: var(--table-header);
+  color: #fff;
+  font-size: 1.1rem;      /* slightly bigger */
+  padding: 16px 8px;      /* top/bottom padding */
+}
+/* CELLS */
+.aurora-table td {
+  border: 2px solid rgba(255,255,255,0.2);
+  padding: 8px;
+  text-align: center;
+  color: #fff;
+}
+
+.aurora-table td input {
+  width: 90%;
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: center;
+}
+
+.aurora-table td input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+/* PAGINATION */
+.aurora-pagination {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.aurora-pagination button {
+  background-color: #5f5fdf;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin: 0 5px;
+  cursor: pointer;
+}
+
+.aurora-left-icons {
+  position: absolute;
+  left: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.aurora-left-icons img {
+  vertical-align: middle;
+}
+
+.aurora-logo {
+  height: 40px;
+}
+
+select {
+  background-color: #181838;
+  color: white;
+  border: 1px solid #444;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+.aurora-modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.aurora-modal-content {
+  background-color: #2c2c50;
+  padding: 30px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  width: 300px;
+  margin: 20vh auto;
+}
+
+.aurora-image-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+
+
+.aurora-image-modal-content {
+  background-color: #2c2c50;
+  margin: 5% auto;
+  padding: 20px;
+  width: 80%;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+}
+
+.aurora-image-modal-content img {
+  max-width: 200px;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+.aurora-image-modal .close {
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  float: right;
+  cursor: pointer;
+}
+
+.aurora-image-modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.aurora-image-modal-content {
+  background-color: #2c2c50;
+  margin: 5% auto;
+  padding: 20px;
+  width: 80%;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+}
+
+.aurora-image-modal-content .image-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 15px;
+}
+
+button.active {
+  background-color: #00ff88;
+  color: black;
+}
+
+.icon-btn,
+button {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.icon-btn img {
+  height: 24px;
+  width: 24px;
+  filter: brightness(0);
+}
+
+#pencilBtn.active {
+  background-color: #8e253c !important;  /* red behind the icon */
+}
+#pencilBtn.active img {
+  filter: none !important;               /* icon itself stays full-color */
+}
+
+/* HEADER BAR */
+.aurora-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;     /* centers Rora */
+  padding: 40px 80px;
+  background: var(--header-bg);
+  border-radius: 12px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+
+
+.aurora-left-icons {
+  position: absolute;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aurora-logo {
+  height: 80px;
+}
+
+.aurora-entries-control {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10px;
+  gap: 6px;
+}
+
+.aurora-entries-control {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.aurora-left-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  left: 20px;
+}
+
+.rora-logo {
+  position: absolute;
+  left: 48%;
+  transform: translateX(-50%);
+  height: 80px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%     { transform: translateX(-50%) translateY(-8px); }
+}
+
+
+
+
+#aurora-timer-btn.active {
+  background-color: #00ff88;
+  color: black;
+}
+
+.icon-btn[title] {
+  position: relative;
+}
+
+.icon-btn[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-idle {
+  background: #d4f8d4;
+  color: #006600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.status-process {
+  background: #fff4cc;
+  color: #665500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.status-disqualified {
+  background: #cccccc;
+  color: #000000;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* reserved for .status-eliminated later */
+
+/* status pills */
+.status-eliminated {
+  background-color: #f8d7da;
+  /* soft pastel red */
+  color: #721c24;
+  /* dark red text */
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* tint entire row for eliminated */
+.aurora-table tbody tr.eliminated-row td {
+  background-color: rgb(0, 0, 0);
+  /* match pill tone, semi-transparent */
+}
+
+
+/* 3-pillar podium modal */
+.aurora-modal {
+  z-index: 2000;
+}
+
+/* after finish, color top-3 rows */
+/* top‐3 row colors */
+.rank-gold {
+  background-color: rgba(255, 215, 0, 0.3) !important;
+}
+
+.rank-silver {
+  background-color: rgba(192, 192, 192, 0.3) !important;
+}
+
+.rank-bronze {
+  background-color: rgba(205, 127, 50, 0.3) !important;
+}
+
+/* eliminated row shading (so rank-eliminated stays red) */
+.eliminated-row {
+  background-color: rgba(255, 0, 0, 0.1) !important;
+}
+
+.rora-mascot {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 100px;          /* a bit smaller */
+  pointer-events: none;
+  animation: float 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-10px); }
+}
+
+
+.aurora-table tbody tr:hover td {
+  background-color: rgba(255,255,255,0.05);
+}
+
+.status-idle,
+.status-process,
+.status-disqualified,
+.status-eliminated {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.milky-overlay {
+  position: absolute;
+  top: -50px;           /* tweak to taste */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 400px;        /* big decorative swoosh */
+  background: url('/assets/milky_way.png') center top / contain no-repeat;
+  opacity: 0.2;         /* subtle behind the header */
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* TOOL SIDEBAR */
+.tool-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 100vh;
+  background: var(--header-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.5);
+  z-index: 100;
+}
+
+.tool-sidebar .icon-btn {
+  background: transparent;
+  margin: 8px 0;
+}
+
+.tool-sidebar .icon-btn img {
+  filter: none;
+}
+
+/* MAIN WRAPPER */
+.aurora-wrapper {
+  margin: 20px 20px 60px 100px; /* leave 100px for sidebar */
+  width: calc(100% - 120px);     /* account for sidebar + margin */
+  box-sizing: border-box;
+}
+
+.header-controls {
+  position: absolute;
+  right: 40px;     /* same as header padding */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#aurora-timer-btn {
+  position: static;
+  padding: 8px 16px;
+  background: #fff;
+  color: #000;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* open/close logic already handled by your .aurora-modal */
+#settingsBtn img {
+  filter: none;        /* white icon */
+}
+
+.tool-sidebar .icon-btn#settingsBtn img {
+  filter: none;
+}
+
+/* optional: style the stats container */
+.perf-stats p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+/* simple chart placeholder */
+.stat-chart {
+  background: rgba(255,255,255,0.1);
+  height: 80px;
+  border-radius: 6px;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+}
+
+/* ─── FOUL-PROOF MODAL ───────────────────────────────────────────────── */
+
+#foulProofModal .aurora-image-modal-content {
+  /* much larger, semi-transparent header color + hole background */
+  max-width: 90vw;
+  padding: 40px;
+  background:
+    rgba(78,106,233,0.6) /* your --table-header at 60% opacity */,
+    url("/assets/hole.png") center/contain no-repeat;
+  background-blend-mode: lighten;
+  border-radius: 12px;
+}
+
+#foulProofModal .aurora-image-modal-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 32px;
+}
+
+#foulProofModal .aurora-image-modal-content .image-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+#foulProofModal .aurora-image-modal-content .image-row img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+#foulProofModal .close {
+  font-size: 32px;
+  color: white;
+}
+
+
+/* ─── FOUL FLAG PILL + ICON ────────────────────────────────────────── */
+/* base pill style: transparent but visible */
+.foul-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  color: white;              /* default text/icon color */
+}
+
+.foul-pill img {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  opacity: 0.6;
+  filter: none;          /* white icon */
+}
+
+/* foul state overrides */
+.foul-pill.foul {
+  background-color: #ed9898 !important;
+  color:           #8e253c !important;
+}
+
+.foul-pill.foul img {
+  filter:  none;
+  opacity: 1;
+}
+
+/* make the input itself inherit the pill’s text color */
+.foul-pill input {
+  background: transparent;
+  border:     none;
+  color:      inherit !important;
+  width:      auto;
+  padding:    0;
+  margin:     0;
+  text-align: center;
+}
+
+/* if you want the entire cell <td> to pick up the pill’s background when flagged: */
+td.foul-cell {
+  background-color: #ed9898 !important;
+  color: #8e253c !important;
+}
+
+/* base pill style: transparent by default */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: transparent;    /* ← transparent now */
+  color: inherit;
+  margin: 0 2px;
+  font-size: 0.9em;
+}
+
+/* foul pills go red */
+.pill.foul {
+  background-color: #8e253c;
+  color: #fff;
+}
+
+
+/* make sure your input inside a pill doesn’t stretch */
+.pill input {
+  flex: none;
+  width: auto;
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+}
+/* proof icon */
+.proof-icon {
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+.pill:not(.foul) .proof-icon {
+  filter: none;
+}
+
+/* make proof images larger */
+#foulProofModalContent .image-row img {
+  max-width: 200px !important;
+  margin: 8px;
+}
+
+
+.tab-buttons button {
+  background: transparent;
+  border: 1px solid #888;
+  padding: 6px 12px;
+  margin-right: 4px;
+  cursor: pointer;
+  color: white;
+}
+.tab-buttons button.active {
+  background: #4e6ae9;
+  border-color: #4e6ae9;
+}
+
+td.time-exceeded input {
+  background-color: #8e253c;
+}
+/* tweak your .timer-icon size/spacing as needed */
+.timer-icon {
+  width: 16px;
+  margin-left: 4px;
+  cursor: pointer;
+}
